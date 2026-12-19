@@ -1,4 +1,10 @@
-import { Schema, model, InferSchemaType, Types } from "mongoose";
+import {
+  Schema,
+  model,
+  InferSchemaType,
+  HydratedDocument,
+  Types,
+} from "mongoose";
 
 export const ROLES = [
   "SUPER_ADMIN",
@@ -34,4 +40,5 @@ userSchema.index({ status: 1, createdAt: -1 });
 userSchema.index({ createdBy: 1 });
 
 export type UserDoc = InferSchemaType<typeof userSchema>;
+export type UserDocument = HydratedDocument<UserDoc>;
 export const User = model("User", userSchema);
