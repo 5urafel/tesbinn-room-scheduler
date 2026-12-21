@@ -13,6 +13,7 @@ export const ROLES = [
   "STUDENT",
 ] as const;
 export const USER_STATUSES = ["ACTIVE", "INACTIVE"] as const;
+export type Role = (typeof ROLES)[number];
 
 const userSchema = new Schema(
   {
